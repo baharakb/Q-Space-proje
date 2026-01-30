@@ -1,0 +1,188 @@
+/*Genel Ayarlar*/
+*{
+    margin:0; /*kenar boşluklarını sıfırladım*/
+    padding:0;/*iç boşlukları sıfırladım*/
+    box-sizing: border-box;/*kutuların boyutunu ayarladım*/
+}
+body {
+    font-family: 'Arial', sans-serif;
+    
+    /* ARKA PLAN AYARLARI */
+    
+    /* Resim yüklenmezse diye arka rengi siyah yaptım */
+    background-color: #0b0d17;
+    
+    /* İnternetten bulduğum uzay resmini arka plan yaptım */
+    background-image: url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=1920&auto=format&fit=crop');
+    /* Resmi ekrana tam sığdırmak için bunu kullandım */
+    background-size: cover;
+    
+    /* Resim tekrar etmesin (tek parça dursun) */
+    background-repeat: no-repeat;
+    
+    /* Sayfadaki tüm yazıları beyaz yaptım */
+    color: #ffffff;
+}
+/* ÜST MENÜ (HEADER */
+.main-header {
+    /* Menünün arka planı hafif şeffaf olsun */
+    background-color: rgba(255, 255, 255, 0.1);
+    
+    /* İçerik kenarlara yapışmasın diye boşluk verdim */
+    padding: 20px 40px;
+    
+    /* Logoyu ve linkleri yan yana getirmek için flex kullandım */
+    display: flex;
+    
+    /* Biri en sağa, biri en sola gitsin */
+    justify-content: space-between;
+    
+    /* Dikey olarak ortalansınlar */
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    /* Harflerin arasını biraz açtım, daha hoş duruyor */
+    letter-spacing: 2px;
+}
+
+/* Menüdeki linklerin ayarı */
+.navbar a {
+    /* Linklerin soluna boşluk koydum ki birbirlerine girmesinler */
+    margin-left: 20px;
+    font-size: 16px;
+    /* Rengi beyaz yaptım */
+    color: #d0d6f9;
+}
+
+/* Mouse ile üzerine gelince ne olsun? */
+.navbar a:hover {
+    color: #ffffff; /* Beyaz olsun */
+}
+/* --- ORTA ALAN (HERO) --- */
+.hero {
+    /* Yükseklik ekranın %80'i kadar olsun */
+    height: 80vh;
+    
+    /* Arka plan resmi ve yazının okunması için karartma */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop');
+    
+    /* Resmi kutuya sığdır */
+    background-size: cover;
+    background-position: center;
+    
+    /* Yazıları ortalamak için yine Flexbox açtım */
+    display: flex;
+    
+    /* Ama bu sefer yan yana değil, alt alta olsunlar */
+    flex-direction: column;
+    
+    /* Tam ortada dursunlar */
+    justify-content: center;
+    align-items: center;
+    
+    /* Yazıları da ortalayalım */
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 50px; /* Başlık büyük olsun */
+    margin-bottom: 20px; /* Altına boşluk */
+}
+
+.hero p {
+    font-size: 18px;
+    /* Yazı çok uzamasın diye genişlik sınırı koydum */
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+/* BUTON TASARIMI */
+.btn {
+    /* Link olduğu için boyut veremiyordum, bunu yazınca kutu oldu */
+    display: inline-block;
+    
+    background-color: white;
+    color: black;
+    
+    /* İçindeki boşluklar (B*/
+    padding: 12px 30px;
+    
+    /* Köşeleri yuvarlatma */
+    border-radius: 30px;
+    
+    /* Kalın yazı */
+    font-weight: bold;
+}
+.btn:hover {
+    background-color: #3498db;
+    color: white; /* Yazı beyaz olsun */
+}
+/* Fiyat kartlarının olduğu ana kutu (tas2) */
+.pricing-wrapper {
+    /* Kartları alt alta değil, yan yana dizmek için flex kullandım */
+    display: flex;
+    
+    /* Kartları sayfanın ortasına topladım */
+    justify-content: center;
+    
+    /* Kartlar birbirine yapışmasın diye aralarını açtım */
+    gap: 30px;
+    
+    /* Eğer ekran küçülürse (mobil) kartlar sıkışmasın, alt satıra geçsin */
+    flex-wrap: wrap;
+    
+    /* Üstten biraz boşluk bıraktım */
+    margin-top: 50px;
+}
+/* Tek tek her bir fiyat kartının ayarı */
+.card {
+    background-color: white;
+    color: black;
+    
+    /* Kartın genişliği */
+    width: 300px;
+    
+    /* Kenarları yuvarlat */
+    border-radius: 15px;
+    
+    /* Kartın içindeki yazılar kenara yapışmasın */
+    padding: 20px;
+    
+    /* Yazıları ortala */
+    text-align: center;
+    
+    /* Hafif gölge ekledim */
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Kartın içindeki listeler (Maddeler) */
+.card ul {
+    list-style: none; /* Maddelerin başındaki noktaları kaldırdım */
+    padding: 20px 0;
+}
+
+.card li {
+    padding: 10px 0; /* Satırların arasını açtım */
+    border-bottom: 1px solid #eee; /* Altlarına ince çizgi çektim */
+}
+/* Ekran küçülünce (tablet/telefon) burası çalışacak */
+@media (max-width: 768px) {
+
+    /* Menü sığmıyor, o yüzden alt alta dizdim */
+    .main-header {
+        flex-direction: column;
+        gap: 15px; /* Yapışmasınlar diye arayı açtım */
+    }
+
+    /* Telefondan bakınca başlık çok kocaman kalıyor, küçülttüm */
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    /* Fiyat kutuları telefonda çok ayrık durmasın */
+    .pricing-wrapper {
+        gap: 20px;
+    }
+}
